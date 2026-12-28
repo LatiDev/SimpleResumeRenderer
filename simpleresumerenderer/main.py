@@ -1,7 +1,7 @@
 #EXT
 
 #INT
-from simpleresumerenderer import render, core
+from simpleresumerenderer import render, Request
 
 #STD
 import pathlib, argparse
@@ -14,7 +14,7 @@ def main() -> None:
 
     args: argparse.Namespace = parser.parse_args()
 
-    request: core.Request = core.Request(pathlib.Path(args.template), pathlib.Path(args.data), pathlib.Path(args.photo))
+    request: Request = Request(pathlib.Path(args.template), pathlib.Path(args.data), pathlib.Path(args.photo))
 
     render.do(request)
 

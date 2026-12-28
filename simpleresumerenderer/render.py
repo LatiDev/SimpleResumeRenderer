@@ -2,7 +2,7 @@
 import jinja2
 
 #INT
-from simpleresumerenderer import core
+from simpleresumerenderer import Request
 
 #STD
 import subprocess, dataclasses, pathlib, json, tempfile, shutil
@@ -47,7 +47,7 @@ env = jinja2.Environment(
 )
 env.filters['tex'] = latex_escape
 
-def do(request: core.Request) -> pathlib.Path:
+def do(request: Request) -> pathlib.Path:
     template_txt = request.template_path.read_text(encoding=ENCODING)
     data_json = json.loads(request.data_path.read_text(encoding=ENCODING))
 

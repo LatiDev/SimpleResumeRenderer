@@ -2,7 +2,7 @@
 import pytest
 
 #INT
-from simpleresumerenderer import render, core, main
+from simpleresumerenderer import render, main, Request
 
 #STD
 import json, pathlib, shutil, subprocess, sys
@@ -14,9 +14,9 @@ DATA_NAME = "resume.json"
 PHOTO_NAME = "photo-resume.jpg"
 
 @pytest.fixture
-def request_in_tmp(tmp_path: pathlib.Path) -> core.Request:
+def request_in_tmp(tmp_path: pathlib.Path) -> Request:
     shutil.copytree(ASSETS_PATH, tmp_path, ignore=shutil.ignore_patterns("*.pdf"), dirs_exist_ok=True)
-    return core.Request(tmp_path / TEMPLATE_NAME, tmp_path / DATA_NAME, tmp_path / PHOTO_NAME)
+    return Request(tmp_path / TEMPLATE_NAME, tmp_path / DATA_NAME, tmp_path / PHOTO_NAME)
 
 def load_data() -> dict:
     return json.loads((ASSETS_PATH / DATA_NAME).read_text(encoding=render.ENCODING))
@@ -49,7 +49,7 @@ def test_resume_rejects_missing_key() -> None:
     with pytest.raises(TypeError):
         render.Resume(**data)
 
-def test_do_fills_template(request_in_tmp: core.Request, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_do_fills_template(request_in_tmp: Request, monkeypatch: pytest.MonkeyPatch) -> None:
     photo_path: pathlib.Path = request_in_tmp.photo_path.rename(request_in_tmp.photo_path.with_name("my_photo.jpg"))
     request_in_tmp.photo_path = photo_path
     data: dict = load_data()
@@ -87,10 +87,10 @@ def test_main_builds_request(monkeypatch: pytest.MonkeyPatch) -> None:
 
     main.main()
 
-    assert requests == [core.Request(pathlib.Path(TEMPLATE_NAME), pathlib.Path(DATA_NAME), pathlib.Path(PHOTO_NAME))]
+    assert requests == [Request(pathlib.Path(TEMPLATE_NAME), pathlib.Path(DATA_NAME), pathlib.Path(PHOTO_NAME))]
 
 @pytest.mark.skipif(shutil.which("pdflatex") is None, reason="pdflatex is not installed")
-def test_do_builds_pdf(request_in_tmp: core.Request) -> None:
+def test_do_builds_pdf(request_in_tmp: Request) -> None:
     pdf_path: pathlib.Path = render.do(request_in_tmp)
 
     assert pdf_path.read_bytes().startswith(b"%PDF")
