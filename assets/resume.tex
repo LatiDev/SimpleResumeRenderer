@@ -1,0 +1,98 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=0pt]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\usepackage{libertine}
+\pagestyle{empty}
+
+% Définition des couleurs
+\definecolor{sidebarbg}{HTML}{\VAR{sidebar_bg_color|tex}}
+\definecolor{maintext}{HTML}{\VAR{title_block_color|tex}}
+\definecolor{accentbg}{HTML}{\VAR{content_block_color|tex}}
+
+\begin{document}
+
+\begin{tikzpicture}[remember picture, overlay]
+
+    % --- ARRIÈRE-PLAN BARRE LATÉRALE GAUCHE ---
+    \fill[sidebarbg] (current page.north west) rectangle ([xshift=0.38\paperwidth]current page.south west);
+
+    % --- CONTENEUR CIRCULAIRE AVATAR / PHOTO ---
+    \node[circle, minimum size=5cm, draw=white, line width=2pt, path picture={
+        \node at (path picture bounding box.center) {
+            \includegraphics[height=6.5cm, ]{\VAR{photo}}
+        };
+    }] at ([xshift=0.19\paperwidth, yshift=-3.8cm]current page.north west) {};
+
+    % --- CONTENU COLONNE GAUCHE (Barre latérale) ---
+    \node[anchor=north west, text width=0.32\paperwidth, align=left, inner sep=0pt] at ([xshift=0.03\paperwidth, yshift=-7.0cm]current page.north west) {
+        \color{white}
+
+        \textcolor{gray}{\fontsize{10}{14}\textit{\VAR{qualities|tex}}}
+        \vspace{0.6cm}
+
+        {\Large \textbf{CONTACT}}\\[-0.2cm]
+        \rule{0.32\paperwidth}{1pt}\\[0.3cm]
+        \small
+        \BLOCK{ for key, value in contacts.items() }
+        \textbf{\VAR{key|tex} :} \VAR{value|tex}\\[0.2cm]
+        \BLOCK{ endfor }
+        \vspace{0.6cm}
+
+        {\Large \textbf{COMPÉTENCES}}\\[-0.2cm]
+        \rule{0.32\paperwidth}{1pt}\\[0.3cm]
+        \small
+        \BLOCK{ for skill in skills }
+        \textbullet~ \VAR{skill|tex}\\[0.2cm]
+        \BLOCK{ endfor }
+        \vspace{0.6cm}
+
+        {\Large \textbf{À PROPOS}}\\[-0.2cm]
+        \rule{0.32\paperwidth}{1pt}\\[0.3cm]
+        \small
+        \VAR{about|tex}
+    };
+
+    % --- CONTENU COLONNE DROITE (Sections principales) ---
+    \node[anchor=north west, text width=0.54\paperwidth, align=left, inner sep=0pt] at ([xshift=0.42\paperwidth, yshift=-1.5cm]current page.north west) {
+        \color{maintext}
+
+        % --- NOM ET PROFESSION ---
+        {\fontsize{32}{38}\selectfont\textbf{\VAR{fullname|tex}}}\\[0.15cm]
+        {\fontsize{20}{24}\selectfont\textit{\VAR{job|tex}}}\\[0.6cm]
+
+        \colorbox{accentbg}{\parbox[c][0.6cm][c]{0.52\paperwidth}{\hspace{0.2cm}\textbf{\large\color{white}EXPÉRIENCE PROFESSIONNELLE}}}\\[0.4cm]
+        \BLOCK{ for experience in experiences }
+        \textbf{\large \VAR{experience.title|tex}}\\
+        \textbf{\small \VAR{experience.company|tex}} \hfill \textit{\VAR{experience.date|tex}}\\[0.1cm]
+        \BLOCK{ for learning in experience.learnings }
+        \textbullet~ \small \VAR{learning|tex}\\
+        \BLOCK{ endfor }
+        \vspace{0.5cm}
+        \BLOCK{ endfor }
+
+        \colorbox{accentbg}{\parbox[c][0.6cm][c]{0.52\paperwidth}{\hspace{0.2cm}\textbf{\large\color{white}FORMATION}}}\\[0.4cm]
+        \BLOCK{ for training in trainings }
+        \textbf{\large \VAR{training.title|tex}} \hfill \textit{\VAR{training.date|tex}}\\
+        \textbf{\small \VAR{training.company|tex}}\\[0.1cm]
+        \BLOCK{ for learning in training.learnings }
+        \textbullet~ \small \VAR{learning|tex}\\
+        \BLOCK{ endfor }
+        \BLOCK{ endfor }
+        \vspace{0.8cm}
+
+        \colorbox{accentbg}{\parbox[c][0.6cm][c]{0.52\paperwidth}{\hspace{0.2cm}\textbf{\large\color{white}PROJETS \& RÉALISATIONS}}}\\[0.4cm]
+        \BLOCK{ for hobby in hobbies }
+        \textbf{\large \VAR{hobby.title|tex}} \hfill \href{\VAR{hobby.link}}{\VAR{hobby.link}}\\
+        \small \VAR{hobby.description|tex}\\[0.1cm]
+        \textit{\small Technologies: \VAR{hobby.technologies|join(", ")|tex}}\\[0.2cm]
+        \BLOCK{ endfor }
+    };
+
+\end{tikzpicture}
+
+\end{document}

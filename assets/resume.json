@@ -1,0 +1,62 @@
+{
+    "photo" : "photo-resume.jpg",
+    "sidebar_bg_color" : "1F2A44",
+    "title_block_color" : "000000",
+    "content_block_color" : "3A5A8C",
+    "qualities" : "Curieux, Rigoureux, Créatif",
+    "contacts" : {
+        "email" : "jane.doe@example.com",
+        "adresse" : "Ville-Exemple",
+        "site" : "https://example.com/jane_doe",
+        "github" : "https://example.com/janedoe"
+    },
+    "skills" : [
+        "Python, Jinja & LaTeX",
+        "C# / F#",
+        "SQL, snake_case"
+    ],
+    "about" : "Développeuse fictive, utilisée à 100% pour les tests & les démonstrations.",
+    "fullname" : "Jane Doe",
+    "job" : "Développeuse Logiciel",
+    "experiences" : [
+        {
+            "title" : "Développeuse Web Full-Stack",
+            "company" : "Acme & Co, Ville-Exemple",
+            "date" : "Janvier 2025 – ...",
+            "learnings" : [
+                "Participation à l’ensemble du cycle : conception, développement, tests.",
+                "Technologies : Python, C#, PostgreSQL"
+            ]
+        },
+        {
+            "title" : "Stage - IT Support",
+            "company" : "Globex, Ville-Exemple",
+            "date" : "Juin 2024",
+            "learnings" : [
+                "Maintenance d’un réseau informatique."
+            ]
+        }
+    ],
+    "trainings" : [
+        {
+            "title" : "Bachelier en Informatique",
+            "company" : "Haute École Exemple",
+            "date" : "Juin 2024",
+            "learnings" : [
+                "Orientation développement d’applications."
+            ]
+        }
+    ],
+    "hobbies" : [
+        {
+            "title" : "Projet_Démo",
+            "description" : "Application de démonstration n°1 : listes & tâches",
+            "link" : "https://example.com/projet-demo",
+            "technologies" : [
+                "Python",
+                "Jinja",
+                "LaTeX"
+            ]
+        }
+    ]
+}
