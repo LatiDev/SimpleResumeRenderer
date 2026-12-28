@@ -2,7 +2,7 @@
 import jinja2
 
 #INT
-import core
+from simpleresumerenderer import core
 
 #STD
 import subprocess, dataclasses, pathlib, json, tempfile, shutil

@@ -2,10 +2,10 @@
 import pytest
 
 #INT
-import render, core
+from simpleresumerenderer import render, core, main
 
 #STD
-import json, pathlib, runpy, shutil, subprocess, sys
+import json, pathlib, shutil, subprocess, sys
 
 ROOT_PATH = pathlib.Path(__file__).parent.parent
 ASSETS_PATH = ROOT_PATH / "assets"
@@ -83,9 +83,9 @@ def test_do_fills_template(request_in_tmp: core.Request, monkeypatch: pytest.Mon
 def test_main_builds_request(monkeypatch: pytest.MonkeyPatch) -> None:
     requests: list = []
     monkeypatch.setattr(render, "do", requests.append)
-    monkeypatch.setattr(sys, "argv", ["main.py", "-template", TEMPLATE_NAME, "-data", DATA_NAME, "-photo", PHOTO_NAME])
+    monkeypatch.setattr(sys, "argv", ["simpleresumerenderer", "-template", TEMPLATE_NAME, "-data", DATA_NAME, "-photo", PHOTO_NAME])
 
-    runpy.run_path(str(ROOT_PATH / "main.py"), run_name="__main__")
+    main.main()
 
     assert requests == [core.Request(pathlib.Path(TEMPLATE_NAME), pathlib.Path(DATA_NAME), pathlib.Path(PHOTO_NAME))]
 
