@@ -1,6 +1,6 @@
 [project]
 name = "simpleresumerenderer"
-version = "0.1.0"
+version = "0.2.0"
 description = "Render a PDF resume from a LaTeX template and JSON data"
 readme = "README.md"
 requires-python = ">=3.14"
